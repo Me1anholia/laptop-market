@@ -20,12 +20,12 @@ const COMPARE_LIMIT = 3;
 const FILTER_GROUPS = [
   { key: "purpose", title: "Призначення", type: "set", field: "purpose",
     order: ["office", "gaming", "work", "ultrabook"], label: (v) => PURPOSE_LABELS[v] },
+  { key: "ram", title: "Оперативна пам'ять", type: "set", field: "ram", numeric: true, pinned: true,
+    label: (v) => v + " ГБ" },
   { key: "brand", title: "Виробник", type: "set", field: "brand" },
   { key: "cpuFamily", title: "Процесор", type: "set", field: "cpuFamily",
     order: ["Intel Core i3", "Intel Core i5", "Intel Core i7", "Intel Core i9", "Intel Core Ultra",
             "AMD Ryzen 5", "AMD Ryzen 7", "AMD Ryzen 9", "Apple M3", "Apple M4"] },
-  { key: "ram", title: "Оперативна пам'ять", type: "set", field: "ram", numeric: true,
-    label: (v) => v + " ГБ" },
   { key: "ssd", title: "Обсяг SSD", type: "set", field: "ssd", numeric: true, label: fmtStorage },
   { key: "screen", title: "Діагональ екрана", type: "set",
     bucket: (l) => (l.screen < 14.9 ? "s" : l.screen < 16.9 ? "m" : "l"),
@@ -151,19 +151,10 @@ function buildFilters() {
     </div>
   </details>`;
 
-  // Перемикачі
-  html += `<div class="fgroup fgroup--toggles">` + TOGGLES.map((t) => `
-    <label class="switch">
-      <input type="checkbox" data-toggle="${t.key}">
-      <span class="switch__ui" aria-hidden="true"></span>
-      <span class="switch__label">${t.label}</span>
-      <span class="opt__count" data-toggle-count="${t.key}"></span>
-    </label>`).join("") + `</div>`;
-
-  // Групи-множини
-  for (const g of FILTER_GROUPS) {
+  // Найважливіші групи — одразу під ціною (видно без прокручування)
+  const groupHTML = (g) => {
     const opts = groupOptions(g);
-    html += `
+    return `
     <details class="fgroup" ${g.collapsed ? "" : "open"} data-group="${g.key}">
       <summary>${g.title}<span class="fgroup__sel" data-sel="${g.key}"></span></summary>
       <div class="fgroup__body">
@@ -176,7 +167,20 @@ function buildFilters() {
           </label>`).join("")}
       </div>
     </details>`;
-  }
+  };
+  html += FILTER_GROUPS.filter((g) => g.pinned).map(groupHTML).join("");
+
+  // Перемикачі
+  html += `<div class="fgroup fgroup--toggles">` + TOGGLES.map((t) => `
+    <label class="switch">
+      <input type="checkbox" data-toggle="${t.key}">
+      <span class="switch__ui" aria-hidden="true"></span>
+      <span class="switch__label">${t.label}</span>
+      <span class="opt__count" data-toggle-count="${t.key}"></span>
+    </label>`).join("") + `</div>`;
+
+  // Групи-множини
+  html += FILTER_GROUPS.filter((g) => !g.pinned).map(groupHTML).join("");
   form.innerHTML = html;
 }
 

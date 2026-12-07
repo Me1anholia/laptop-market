@@ -82,6 +82,16 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 .search__icon { position: absolute; left: 13px; top: 11px; width: 20px; height: 20px; color: var(--muted); }
 .header__actions { display: flex; gap: 4px; margin-left: auto; }
 
+/* ---------- Перемикач варіантів ---------- */
+.variants { background: #0c2421; color: #cfe9e5; font-size: 13.5px; }
+.variants__inner { max-width: 1320px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 4px; overflow-x: auto; }
+.variants__label { margin-right: 8px; opacity: .7; white-space: nowrap; }
+.variants a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+.variants a b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,.12); font-size: 11px; }
+.variants a:hover { color: #fff; }
+.variants a.is-active { color: #fff; border-bottom-color: #2dd4bf; }
+.variants a.is-active b { background: #2dd4bf; color: #0c2421; }
+
 /* ---------- Сторінка ---------- */
 .page { max-width: 1320px; margin: 0 auto; padding: 16px 20px 40px; }
 .breadcrumbs { font-size: 13px; color: var(--muted); margin-bottom: 8px; }

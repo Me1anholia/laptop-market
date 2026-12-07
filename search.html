@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>НоутМаркет — розумний пошук ноутбука</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="variants.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="index.html" aria-label="НоутМаркет — на головну">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="14" rx="2"/><path d="M2 24h28l-2 3H4z"/></svg>
+        </span>
+        <span class="logo__text">Ноут<b>Маркет</b></span>
+      </a>
+      <div class="header__actions">
+        <button class="icon-btn" id="cartBtn" type="button" title="Кошик">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>
+          <span class="icon-btn__label">Кошик</span>
+          <span class="badge" id="cartCount" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="variants" aria-label="Варіанти інтерфейсу">
+    <div class="variants__inner">
+      <span class="variants__label">Варіант інтерфейсу:</span>
+      <a href="index.html"><b>1</b> Панель фільтрів</a>
+      <a href="wizard.html"><b>2</b> Покроковий підбір</a>
+      <a href="search.html" class="is-active" aria-current="page"><b>3</b> Розумний пошук</a>
+    </div>
+  </nav>
+
+  <main class="srch">
+    <h1 class="srch__title">Опишіть, який ноутбук вам потрібен</h1>
+    <label class="srch__box" for="q">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" autocomplete="off" autofocus
+             placeholder="наприклад: навчання 25000 16гб" aria-describedby="srchHelp">
+    </label>
+    <p class="srch__help" id="srchHelp">Пишіть як зручно: призначення, бюджет, пам'ять, бренд, відеокарту, вагу. Результати оновлюються під час введення.</p>
+
+    <div class="srch__examples" id="examples"></div>
+    <div class="srch__understood" id="understood" aria-live="polite"></div>
+
+    <section class="srch__results" id="results" aria-live="polite"></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <footer class="footer">Навчальний прототип. Варіант 3 — розумний пошук текстовим запитом. Дані умовні.</footer>
+
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="search.js"></script>
+</body>
+</html>
